@@ -25,7 +25,8 @@ namespace Config
 	constexpr int DECK_SIZE = SUIT_COUNT * CARD_COUNT_PER_SUIT;
 
 	//マークの名前
-	inline constexpr std::array<const char* ,SUIT_COUNT> SUIT_NAME = {"ハート","ダイヤ","クラブ","スペード"};
+	inline constexpr std::array<const char* ,SUIT_COUNT> SUIT_NAME = 
+	{"ハート","ダイヤ","クラブ","スペード"};
 
 	//ゲーム設定
 	constexpr int INITTAL_HAND_COUNT = 2;

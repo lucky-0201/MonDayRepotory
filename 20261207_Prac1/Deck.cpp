@@ -1,37 +1,80 @@
 #include "Deck.h"
 #include<iostream>
+#include"Card.h"
 
-Deck::Deck()
+#include<memory>
+#include<algorithm>
+#include<random>
+#include<utility>
+
+using namespace std;
+
+void Deck::CreateDeak()
 {
-
-}
-
-Deck::~Deck()
-{
-
-}
-
-void Deck::Suffle()
-{
-	srand((unsigned int)time(NULL));
-
-	for (int i = 0;i < Config::DECK_SIZE;i++)
+	for (int suit = 1;suit <= Config::SUIT_COUNT;suit++)
 	{
-		int DeakCard = rand() % (i + 1);
-		auto temp = cards[i];
-		cards[i] = cards[DeakCard];
-		cards[DeakCard] = temp;
+		for (int rank = 1;rank <= Config::CARD_COUNT_PER_SUIT;rank++)
+		{
+			string name = Config::SUIT_NAME[suit];
+			int point = rank;
 
+			bool isAce = false;
+
+			if (rank == Config::ACE_RANK)
+			{
+				name += "のA";
+				point = Config::ACE_POINT_ONE;
+				isAce = true;
+			}
+			else if (rank >= Config::JACK_RANK)
+			{
+
+				if (rank == Config::JACK_RANK)
+				{
+					name += "のJ";
+
+				}
+				else if (rank == Config::QUEEN_RANK)
+				{
+					name += "のQ";
+				}
+				else if (rank == Config::KING_RANK)
+				{
+					name += "のK";
+				}
+
+				point = Config::FACE_CARD_POINT;
+
+			}
+			else
+			{
+				name += "の" + to_string(rank);
+			}
+
+			cards.push_back(make_unique<Card>(name,point));
+
+		}
 	}
 
+	random_device rd;
+	mt19937 engine(rd());
+	shuffle(cards.begin(),cards.end(),engine);
 }
 
-void Deck::DrawCard()
-{
 
+unique_ptr<Card> Deck::DrawCard()
+{
+	if (cards.empty())
+	{
+		return nullptr;
+	}
+
+	auto card = move(cards.back());
+	cards.pop_back();
+	return card;
 }
 
-void Deck::Display()
+int Deck::GetCardCount()
 {
-
+	return static_cast<int>(cards.size());
 }

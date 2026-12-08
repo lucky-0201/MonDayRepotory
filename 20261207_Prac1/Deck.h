@@ -1,29 +1,25 @@
 #pragma once
 #include"Config.h"
-#include"Card.h"
 
-#include<iostream>
-#include<cstdlib>
-#include<ctime>
+#include<vector>
+#include<memory>
+
+using namespace std;
+
+class Card;
 
 class Deck
 {
 private:
 
-	
-
-	Card *cards[Config::DECK_SIZE];
-	int currentIndex;
-
+	vector<unique_ptr<Card>> cards;
 
 public:
-	Deck();
-	~Deck();
+	
+	void CreateDeak();
+	unique_ptr<Card> DrawCard();
 
-	void Suffle();
-	void DrawCard();
-	void Display();
-
+	int GetCardCount();
 
 };
 

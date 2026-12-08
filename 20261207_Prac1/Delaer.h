@@ -1,13 +1,14 @@
 #pragma once
+#include"Player.h"
+#include"Config.h"
 
-
-class Delaer
+class Delaer:public Player
 {
 private:
 
 
 public:
-
+	bool ShouldDrawCard() const;
 
 };
 

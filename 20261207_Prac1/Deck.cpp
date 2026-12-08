@@ -1,7 +1,7 @@
 #include "Deck.h"
-#include<iostream>
 #include"Card.h"
 
+#include<iostream>
 #include<memory>
 #include<algorithm>
 #include<random>
@@ -9,9 +9,11 @@
 
 using namespace std;
 
+//Deck::~Deck() = default;
+
 void Deck::CreateDeak()
 {
-	for (int suit = 1;suit <= Config::SUIT_COUNT;suit++)
+	for (int suit = 0;suit < Config::SUIT_COUNT;suit++)
 	{
 		for (int rank = 1;rank <= Config::CARD_COUNT_PER_SUIT;rank++)
 		{
@@ -51,7 +53,7 @@ void Deck::CreateDeak()
 				name += "の" + to_string(rank);
 			}
 
-			cards.push_back(make_unique<Card>(name,point));
+			cards.push_back(make_unique<Card>(name,point,isAce));
 
 		}
 	}

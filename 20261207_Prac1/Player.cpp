@@ -5,6 +5,8 @@
 #include<iostream>
 #include<utility>
 
+//Player::~Player() = default;
+
 void Player::AddCrad(unique_ptr<Card> card)
 {
 	if (card == nullptr)
@@ -40,8 +42,8 @@ int Player::GetTotalPoint() const
 		}
 	}
 
-	while (aceCount > 0 && total + (Config::ACE_POINT_ELEVEN - Config::ACE_POINT_ONE
-		<= Config::BLACKJACK_POINT))
+	while (aceCount > 0 && total + (Config::ACE_POINT_ELEVEN - Config::ACE_POINT_ONE)
+		<= Config::BLACKJACK_POINT)
 	{
 		total += Config::ACE_POINT_ELEVEN - Config::ACE_POINT_ONE;
 		aceCount--;

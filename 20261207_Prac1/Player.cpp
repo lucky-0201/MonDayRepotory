@@ -19,14 +19,14 @@ void Player::AddCrad(unique_ptr<Card> card)
 
 void Player::DisplayCrads() const
 {
-	cout << "繝励Ξ繧､繝､繝ｼ縺ｮ謇区惆" << endl;
+	cout << "プレイヤーの手札" << endl;
 
 	for (const auto& card : hand)
 	{
 		card->Display();
 	}
 
-	cout << "蜷郁ｨ育せ謨ｰ" << GetTotalPoint() << endl;
+	cout << "合計点数" << GetTotalPoint() << endl;
 }
 
 int Player::GetTotalPoint() const

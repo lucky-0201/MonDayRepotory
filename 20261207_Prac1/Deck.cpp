@@ -24,33 +24,31 @@ void Deck::CreateDeak()
 
 			if (rank == Config::ACE_RANK)
 			{
-				name += "„ÅÆA";
+				name += "ÇÃA";
 				point = Config::ACE_POINT_ONE;
 				isAce = true;
 			}
 			else if (rank >= Config::JACK_RANK)
 			{
-
 				if (rank == Config::JACK_RANK)
 				{
-					name += "„ÅÆJ";
+					name += "ÇÃJ";
 
 				}
 				else if (rank == Config::QUEEN_RANK)
 				{
-					name += "„ÅÆQ";
+					name += "ÇÃQ";
 				}
 				else if (rank == Config::KING_RANK)
 				{
-					name += "„ÅÆK";
+					name += "ÇÃK";
 				}
 
 				point = Config::FACE_CARD_POINT;
-
 			}
 			else
 			{
-				name += "„ÅÆ" + to_string(rank);
+				name += "ÇÃ" + to_string(rank);
 			}
 
 			cards.push_back(make_unique<Card>(name,point,isAce));
@@ -62,7 +60,6 @@ void Deck::CreateDeak()
 	mt19937 engine(rd());
 	shuffle(cards.begin(),cards.end(),engine);
 }
-
 
 unique_ptr<Card> Deck::DrawCard()
 {

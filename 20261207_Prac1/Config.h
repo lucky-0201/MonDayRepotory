@@ -3,6 +3,12 @@
 
 namespace Config
 {
+	//初期所持のチップ
+	constexpr int EARLY_CHIP = 20;
+	//constexpr int BET_CHIP_MIN = 1;
+	
+
+
 	//カードの設定
 	constexpr int ACE_RANK = 1;
 	//constexpr int ACE_RANK_ELEVEN = 11;
@@ -37,7 +43,7 @@ namespace Config
 
 	//プレイヤーの入力
 	constexpr int CHOICE_HIT = 1;
-	constexpr int CHOICE_STAND = 0;
+	constexpr int CHOICE_STAND = 2;
 
 
 }

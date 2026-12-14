@@ -1,4 +1,4 @@
-ï»¿#include "Game.h"
+#include "Game.h"
 #include"Config.h"
 
 #include<iostream>
@@ -17,6 +17,7 @@ void Game::InitializeGame()
 	}
 
 	player.DisplayCrads();
+	chip.betChip();
 	delaer.DisplayCrads();
 }
 
@@ -35,8 +36,8 @@ void Game::PlayerTurn()
 			return;
 		}
 
-		cout <<  " sã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã¾ã™ã‹ï¼Ÿ(1:å¼•ãã€2:å¼•ã‹ãªã„)\n";
-		cout <<  " å…¥åŠ›: ";
+		cout <<  " sƒJ[ƒh‚ðˆø‚«‚Ü‚·‚©H(1:ˆø‚­A2:ˆø‚©‚È‚¢)\n";
+		cout <<  " “ü—Í: ";
 
 		int choice;
 
@@ -46,7 +47,7 @@ void Game::PlayerTurn()
 		{
 			cin.clear();
 			cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-			cout << " ç„¡åŠ¹ãªå…¥åŠ›ã§ã™ã€‚ " << std::endl;
+			cout << " –³Œø‚È“ü—Í‚Å‚·B " << std::endl;
 			continue;
 		}
 
@@ -56,7 +57,7 @@ void Game::PlayerTurn()
 
 			if (card == nullptr)
 			{
-				cout << " å±±æœ­ãŒç©ºã§ã™ " << endl;
+				cout << " ŽRŽD‚ª‹ó‚Å‚· " << endl;
 				return;
 			}
 
@@ -65,19 +66,19 @@ void Game::PlayerTurn()
 		}
 		else if (choice == Config::CHOICE_STAND)
 		{
-			cout << "ã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã“ã¨ã‚’ã‚„ã‚ã¾ã™\n";
+			cout << "ƒJ[ƒh‚ðˆø‚­‚±‚Æ‚ð‚â‚ß‚Ü‚·\n";
 			return;
 		}
 		else
 		{
-			cout << "æ•°å­—ã®å…¥åŠ›ã«èª¤ã‚ŠãŒã‚ã‚Šã¾ã™\n";
+			cout << "”Žš‚Ì“ü—Í‚ÉŒë‚è‚ª‚ ‚è‚Ü‚·\n";
 		}
 	}
 }
 
 void Game::DelaerTurn()
 {
-	cout << "ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®ã‚¿ãƒ¼ãƒ³ã§ã™\n";
+	cout << "ƒfƒB[ƒ‰[‚Ìƒ^[ƒ“‚Å‚·\n";
 
 	while (delaer.ShouldDrawCard())
 	{
@@ -86,12 +87,12 @@ void Game::DelaerTurn()
 		if(card == nullptr)
 		{
 			
-			cout << " å±±æœ­ãŒç©ºã§ã™ " << endl;
+			cout << " ŽRŽD‚ª‹ó‚Å‚· " << endl;
 			return;
 		}
 
 		delaer.AddCrad(move(card));
-		cout << "1ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ãŒã‚«ãƒ¼ãƒ‰ã‚’å¼•ãã¾ã—ãŸ" << endl;
+		cout << "1ƒfƒB[ƒ‰[‚ªƒJ[ƒh‚ðˆø‚«‚Ü‚µ‚½" << endl;
 		delaer.DisplayCrads();
 	}
 }
@@ -107,23 +108,23 @@ void Game::Juge()
 
 	if (playerTotal > Config::BLACKJACK_POINT)
 	{
-		std::cout << " ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒãƒãƒ¼ã‚¹ãƒˆã—ã¾ã—ãŸã€‚ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®å‹åˆ©ã§ã™ã€‚ " << std::endl;
+		std::cout << " ƒvƒŒƒCƒ„[‚ªƒo[ƒXƒg‚µ‚Ü‚µ‚½BƒfƒB[ƒ‰[‚ÌŸ—˜‚Å‚·B " << std::endl;
 	}
 	else if (dealerTotal > Config::BLACKJACK_POINT)
 	{
-		std::cout << " ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ãŒãƒãƒ¼ã‚¹ãƒˆã—ã¾ã—ãŸã€‚ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©ã§ã™ã€‚ " << std::endl;
+		std::cout << " ƒfƒB[ƒ‰[‚ªƒo[ƒXƒg‚µ‚Ü‚µ‚½BƒvƒŒƒCƒ„[‚ÌŸ—˜‚Å‚·B " << std::endl;
 	}
 	else if (playerTotal > dealerTotal)
 	{
-		std::cout << " ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®å‹åˆ©ã§ã™ã€‚ " << std::endl;
+		std::cout << " ƒvƒŒƒCƒ„[‚ÌŸ—˜‚Å‚·B " << std::endl;
 	}
 	else if (playerTotal < dealerTotal)
 	{
-		std::cout << " ãƒ‡ã‚£ãƒ¼ãƒ©ãƒ¼ã®å‹åˆ©ã§ã™ã€‚ " << std::endl;
+		std::cout << " ƒfƒB[ƒ‰[‚ÌŸ—˜‚Å‚·B " << std::endl;
 	}
 	else
 	{
-		std::cout << " å¼•ãåˆ†ã‘ã§ã™ã€‚ " << std::endl;
+		std::cout << " ˆø‚«•ª‚¯‚Å‚·B " << std::endl;
 	}
 }
 
@@ -133,13 +134,13 @@ void Game::GameStart()
 	std::cout << "=======BLACKJACK START=======\n";
 	std::cout << "=============================\n";
 
-	cout << " ã‚²ãƒ¼ãƒ é–‹å§‹ " << endl;
+	cout << " ƒQ[ƒ€ŠJŽn " << endl;
 	deck.CreateDeak();
 
-	cout << "å±±æœ­\n";
+	cout << "ŽRŽD\n";
 	InitializeGame();
 
-	cout << "ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚¿ãƒ¼ãƒ³\n";
+	cout << "ƒvƒŒƒCƒ„[ƒ^[ƒ“\n";
 	PlayerTurn();
 	if (player.GetTotalPoint() <= Config::BLACKJACK_POINT)
 	{
@@ -147,5 +148,5 @@ void Game::GameStart()
 	}
 	Juge();
 
-	cout << " ã‚²ãƒ¼ãƒ çµ‚äº† " << endl;
+	cout << " ƒQ[ƒ€I—¹ " << endl;
 }

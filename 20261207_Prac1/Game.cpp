@@ -17,7 +17,7 @@ void Game::InitializeGame()
 	}
 
 	player.DisplayCrads();
-	chip.betChip();
+	
 	delaer.DisplayCrads();
 }
 
@@ -36,7 +36,7 @@ void Game::PlayerTurn()
 			return;
 		}
 
-		cout <<  " sカードを引きますか？(1:引く、2:引かない)\n";
+		cout <<  " カードを引きますか？(1:引く、2:引かない)\n";
 		cout <<  " 入力: ";
 
 		int choice;
@@ -104,7 +104,7 @@ void Game::Juge()
 
 	player.DisplayCrads();
 	delaer.DisplayCrads();
-	std::cout << "\n";
+	std::cout << std::endl;
 
 	if (playerTotal > Config::BLACKJACK_POINT)
 	{
@@ -137,16 +137,32 @@ void Game::GameStart()
 	cout << " ゲーム開始 " << endl;
 	deck.CreateDeak();
 
-	cout << "山札\n";
-	InitializeGame();
-
-	cout << "プレイヤーターン\n";
-	PlayerTurn();
-	if (player.GetTotalPoint() <= Config::BLACKJACK_POINT)
+	while (!chip.isGameOver())
 	{
-		DelaerTurn();
-	}
-	Juge();
+		
 
-	cout << " ゲーム終了 " << endl;
+		cout << "山札\n";
+		InitializeGame();
+
+		cout << "プレイヤーターン\n";
+
+		chip.BetChip();
+		
+		PlayerTurn();
+		chip.Jug();
+		if (player.GetTotalPoint() <= Config::BLACKJACK_POINT)
+		{
+			DelaerTurn();
+		}
+		Juge();
+
+		if (chip.isGameOver())
+		{
+			cout << " ゲーム終了 " << endl;
+			break;
+		}
+	}
+	
+	
+	
 }

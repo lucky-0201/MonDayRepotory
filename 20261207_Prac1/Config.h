@@ -45,5 +45,7 @@ namespace Config
 	constexpr int CHOICE_HIT = 1;
 	constexpr int CHOICE_STAND = 2;
 
+	//
+	constexpr int MIN_BET = 1;
 
 }
